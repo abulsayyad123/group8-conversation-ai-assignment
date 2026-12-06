@@ -1,0 +1,3 @@
+# Python 3.10+ with sqlite3 is required.
+# The application, notebook code and tests use only the Python standard library.
+# Jupyter is supplied by the lab when using Prayogshala.ipynb.

@@ -1,0 +1,19 @@
+digraph architecture {
+  graph [rankdir=TB, bgcolor="white", pad="0.15", nodesep="0.35", ranksep="0.48"];
+  node [shape=box, style="rounded,filled", fillcolor="#eef5f5", color="#397573", fontname="DejaVu Sans", fontsize=11, margin="0.16,0.12"];
+  edge [color="#617581", fontname="DejaVu Sans", fontsize=9];
+  user [label="User\nSynthetic input only", fillcolor="#ffffff"];
+  ui [label="CLI / local browser / notebook\nInput and reply display"];
+  svc [label="RefillDesk service\nOne transaction per turn"];
+  lang [label="language.py\nNormalize, intent, fields"];
+  dlg [label="dialogue.py + domain.py\nContext, policy, confirmation"];
+  db [shape=cylinder, label="SQLite through store.py\nCatalog, sessions, cases, history", fillcolor="#f6f2e9"];
+  user -> ui [label="message"];
+  ui -> svc [label="turn(session, text)"];
+  svc -> lang [label="parse"];
+  lang -> dlg [label="Message"];
+  svc -> db [label="load / save"];
+  dlg -> db [label="lookup / create case"];
+  dlg -> svc [label="Reply + Draft"];
+  svc -> ui [label="code, reply, state"];
+}

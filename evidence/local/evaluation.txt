@@ -1,0 +1,14 @@
+S1  PASS  Gather the missing ID and pickup desk
+S2  PASS  Correct the pickup preference
+S3  PASS  Choose an available alternative
+S4  PASS  Flag a record with no refills left
+S5  PASS  Resume a flagged case and recover its receipt
+S6  PASS  Keep the unavailable pickup desk for review
+E1  PASS  Reject a malformed replacement ID
+E2  PASS  Repair an unknown ID and an ambiguous location
+E3  PASS  Handle a record with no ready pickup desks
+E4  PASS  Two sessions confirm the same prescription
+E5  PASS  Recheck a record changed after preview
+E6  PASS  Handle an out-of-scope question and discard a draft
+Passed cases per measured run: [12, 12, 12, 12, 12]
+Service time over 210 turns: p50 0.201 ms, p95 0.443 ms

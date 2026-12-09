@@ -1,0 +1,7 @@
+Automated HTTP interface tests: passed (see unittest.txt).
+Terminal subprocess and restart tests: passed.
+Visual browser test: not completed in this preparation environment.
+The standalone browser executable was absent; download returned a network-policy 403.
+A separate cloud preview could not reach this execution environment.
+No browser screenshots are included. Run python3 app.py in your own environment to verify the visual interface.
+BITS Prayogshala execution/screenshots: required, not performed here.

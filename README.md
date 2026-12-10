@@ -9,7 +9,7 @@ The four member branches are integrated into this project. Module responsibiliti
 The assignment requires the Git tag **`assignment-1`**. It identifies the preserved Phase I source snapshot. Continue Phase II on `main`; keep this tag unchanged.
 
 - [Browse the tagged source](https://github.com/abulsayyad123/group8-conversation-ai-assignment/tree/assignment-1)
-- [Phase I release and report files](https://github.com/abulsayyad123/group8-conversation-ai-assignment/releases/tag/assignment-1)
+- [Phase I release](https://github.com/abulsayyad123/group8-conversation-ai-assignment/releases/tag/assignment-1)
 
 To inspect the snapshot from an existing clone:
 
@@ -159,7 +159,7 @@ If only Jupyter is available, open `Prayogshala.ipynb` and run its cells in orde
 | `refilldesk/fixtures.json` | Five synthetic prescriptions |
 | `tests/` | Functional, negative, concurrency, rollback and interface tests |
 | `tools/` | Evaluation, verification and source identity |
-| `docs/` | Report in PDF and editable Word, run/demo/contribution guidance |
+| `docs/` | Current report text, historical PDF/Word drafts, run/demo/contribution guidance |
 | `evidence/local/` | Actual local results and transcripts |
 
 Callable API:
@@ -175,7 +175,7 @@ print(desk.review_queue())
 
 ## Submission status
 
-The `assignment-1` release preserves the Phase I snapshot and provides the updated report. The report records the four team identities, contribution links, local verification and the supplied Prayogshala screenshots. The Microsoft Stream link, actual member timestamps and faculty playback access remain to be completed. Preserve the original lab logs and the tested lab revision.
+The `assignment-1` release preserves the Phase I snapshot and links to the updated report text. The report records the four team identities, contribution links, local verification and the supplied Prayogshala screenshots. The Microsoft Stream link, actual member timestamps and faculty playback access remain to be completed. Preserve the original lab logs and the tested lab revision.
 
 Use `docs/Submission_Checklist.md` to track the remaining evidence. Do not force-update the published tag. If later submission documents are revised, identify their revision explicitly and keep the source snapshot available. Continue Phase II in this repository.
 
@@ -188,3 +188,7 @@ ChatGPT assisted with project planning, implementation, debugging, test developm
 The HTTP server is for local demonstrations. There is no real identity verification, authorization, TLS deployment, prescription system integration, fulfilment/case closure or broad natural-language understanding. A session alias is not a patient identity. Do not expose it publicly or enter real patient information. SQLite serializes writes; the timings are for sequential local service calls and do not establish production scalability.
 
 No environment variables are required, so an `.env.example` is unnecessary. `requirements.txt` intentionally contains no external packages.
+
+## Current report editions
+
+The [current technical report](docs/Group8_Technical_Report.md) records the team, verified behavior, lab results, AI-assistance acknowledgment and `assignment-1` snapshot. Updated PDF and Word editions with all seven figures are supplied separately. The older PDF and Word files in `docs/` predate those updates and are retained as historical drafts.

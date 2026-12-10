@@ -8,7 +8,7 @@
 - [x] 32 unit/integration tests and 12 acceptance scenarios.
 - [x] Five measured acceptance runs passed in the local tag review.
 - [x] README setup/run commands, dependency statement and lab notebook.
-- [x] Updated report with four team identities, contribution links, diagrams, screenshots, results, limitations and AI-assistance acknowledgment.
+- [x] Updated report text with four team identities, contribution links, diagrams, screenshot descriptions, results, limitations and AI-assistance acknowledgment; the PDF and Word editions with all figures are supplied separately.
 - [x] Phase I source snapshot named `assignment-1`.
 
 The application uses no environment variables, external API keys or third-party services. The assignment requires `.env.example` only if configuration is required; no `.env` file is needed here.
@@ -46,3 +46,7 @@ python3 -m tools.verify --output evidence/prayogshala --label BITS-Prayogshala
 ```
 
 Capture the actual lab page with the commands and results visible, and keep the generated verification.json. A revision captured later cannot retroactively establish the revision used for an earlier screenshot. Use the BITS-Prayogshala label only for an actual lab run.
+
+## Report editions
+
+Use `docs/Group8_Technical_Report.md` for the current repository report. The updated PDF and Word report, including all seven figures, are supplied separately; upload those updated files with the submission. The older repository PDF and Word files are historical drafts.

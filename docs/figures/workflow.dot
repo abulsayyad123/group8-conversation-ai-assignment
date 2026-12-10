@@ -1,0 +1,26 @@
+digraph workflow {
+ graph [rankdir=TB, bgcolor="white", pad="0.1", nodesep="0.2", ranksep="0.35"];
+ node [shape=box, style="rounded,filled", fillcolor="#eef5f5", color="#397573", fontname="DejaVu Sans", fontsize=10, margin="0.12,0.09"];
+ edge [fontname="DejaVu Sans", fontsize=9, color="#617581"];
+ collect [label="Collect or correct\nID and pickup"];
+ valid [shape=diamond, label="Complete and\nvalid?"];
+ check [label="Lookup and assess\nrefills, flags, ready desks"];
+ choice [label="Offer pickup alternative\nor keep preference for review"];
+ preview [label="Show refill / review preview\nNo case created yet"];
+ confirm [shape=diamond,label="Confirm?"];
+ recheck [label="Recheck inside transaction"];
+ changed [shape=diamond,label="Outcome\nchanged?"];
+ saved [label="Save case + state + history\nReturn RF / RV reference",fillcolor="#e1f1e4"];
+ collect -> valid;
+ valid -> collect [label="no"];
+ valid -> check [label="yes"];
+ check -> choice [label="desk unavailable"];
+ choice -> collect [label="choose / keep"];
+ check -> preview [label="refill or review"];
+ preview -> confirm;
+ confirm -> collect [label="correction"];
+ confirm -> recheck [label="yes"];
+ recheck -> changed;
+ changed -> preview [label="yes"];
+ changed -> saved [label="no"];
+}

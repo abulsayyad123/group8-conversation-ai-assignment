@@ -1,0 +1,1062 @@
+{
+  "environment": {
+    "python": "3.12.16",
+    "sqlite": "3.53.1",
+    "system": "Linux",
+    "machine": "x86_64",
+    "fixture_sha256": "fd014676233bc6521baa7b46d49e03e1cf8ca8e9c7db5c3bba4ac7f464ad147f",
+    "workload_sha256": "1efc9edb10b54c709a6a137893ffdc6b63418ea10f59cfbe1cff6c0aca446f16",
+    "source_sha256": "fb2f68d574b5d88994699c37c2a3570da6ae8970a0c9a967d19e3d5eca65e570",
+    "source_files": 23,
+    "git_commit": null,
+    "git_dirty": null
+  },
+  "warmup_passed": true,
+  "warmup_failures": [],
+  "failed_runs": [],
+  "runs": 5,
+  "scores": [
+    12,
+    12,
+    12,
+    12,
+    12
+  ],
+  "samples": 210,
+  "p50_ms": 0.201,
+  "p95_ms": 0.443,
+  "cases": [
+    {
+      "id": "S1",
+      "kind": "task",
+      "title": "Gather the missing ID and pickup desk",
+      "goal": "Collect one detail at a time and create a single simulated refill request.",
+      "steps": [
+        {
+          "user": "I need a refill",
+          "session": "demo",
+          "event": "",
+          "expected_code": "ask_id",
+          "actual_code": "ask_id",
+          "state": {
+            "phase": "collecting",
+            "rx": null,
+            "pickup": null,
+            "reason": null,
+            "reference": null,
+            "keep_pickup": false
+          },
+          "reply": "What is the mock prescription ID? Try RX-1001.",
+          "service_ms": 0.169926,
+          "errors": []
+        },
+        {
+          "user": "rx 1001",
+          "session": "demo",
+          "event": "",
+          "expected_code": "ask_pickup",
+          "actual_code": "ask_pickup",
+          "state": {
+            "phase": "collecting",
+            "rx": "RX-1001",
+            "pickup": null,
+            "reason": null,
+            "reference": null,
+            "keep_pickup": false
+          },
+          "reply": "RX-1001 has 2 refills recorded. Which pickup desk do you prefer, Central or Riverside?",
+          "service_ms": 0.442627,
+          "errors": []
+        },
+        {
+          "user": "Central",
+          "session": "demo",
+          "event": "",
+          "expected_code": "refill_preview",
+          "actual_code": "refill_preview",
+          "state": {
+            "phase": "refill_preview",
+            "rx": "RX-1001",
+            "pickup": "Central",
+            "reason": "available",
+            "reference": null,
+            "keep_pickup": false
+          },
+          "reply": "Refill pending confirmation for RX-1001 at Central. Reply confirm to log the simulated request.",
+          "service_ms": 0.202315,
+          "errors": []
+        },
+        {
+          "user": "confirm",
+          "session": "demo",
+          "event": "",
+          "expected_code": "submitted",
+          "actual_code": "submitted",
+          "state": {
+            "phase": "submitted",
+            "rx": "RX-1001",
+            "pickup": "Central",
+            "reason": "available",
+            "reference": "RF-0001",
+            "keep_pickup": false
+          },
+          "reply": "Simulated refill request RF-0001 for RX-1001, pickup at Central. Keep this reference for status.",
+          "service_ms": 0.187092,
+          "errors": []
+        }
+      ],
+      "expected_rows": [
+        [
+          "demo",
+          "RX-1001",
+          "Central",
+          "refill",
+          "available"
+        ]
+      ],
+      "actual_rows": [
+        [
+          "demo",
+          "RX-1001",
+          "Central",
+          "refill",
+          "available"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "id": "S2",
+      "kind": "task",
+      "title": "Correct the pickup preference",
+      "goal": "Keep the ID while changing Central to Riverside before submission.",
+      "steps": [
+        {
+          "user": "Refill RX-1001 at Central",
+          "session": "demo",
+          "event": "",
+          "expected_code": "refill_preview",
+          "actual_code": "refill_preview",
+          "state": {
+            "phase": "refill_preview",
+            "rx": "RX-1001",
+            "pickup": "Central",
+            "reason": "available",
+            "reference": null,
+            "keep_pickup": false
+          },
+          "reply": "Refill pending confirmation for RX-1001 at Central. Reply confirm to log the simulated request.",
+          "service_ms": 0.363047,
+          "errors": []
+        },
+        {
+          "user": "Actually, use Riverside instead",
+          "session": "demo",
+          "event": "",
+          "expected_code": "refill_preview",
+          "actual_code": "refill_preview",
+          "state": {
+            "phase": "refill_preview",
+            "rx": "RX-1001",
+            "pickup": "Riverside",
+            "reason": "available",
+            "reference": null,
+            "keep_pickup": false
+          },
+          "reply": "Refill pending confirmation for RX-1001 at Riverside. Reply confirm to log the simulated request.",
+          "service_ms": 0.34539,
+          "errors": []
+        },
+        {
+          "user": "yes please",
+          "session": "demo",
+          "event": "",
+          "expected_code": "submitted",
+          "actual_code": "submitted",
+          "state": {
+            "phase": "submitted",
+            "rx": "RX-1001",
+            "pickup": "Riverside",
+            "reason": "available",
+            "reference": "RF-0001",
+            "keep_pickup": false
+          },
+          "reply": "Simulated refill request RF-0001 for RX-1001, pickup at Riverside. Keep this reference for status.",
+          "service_ms": 0.198219,
+          "errors": []
+        }
+      ],
+      "expected_rows": [
+        [
+          "demo",
+          "RX-1001",
+          "Riverside",
+          "refill",
+          "available"
+        ]
+      ],
+      "actual_rows": [
+        [
+          "demo",
+          "RX-1001",
+          "Riverside",
+          "refill",
+          "available"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "id": "S3",
+      "kind": "task",
+      "title": "Choose an available alternative",
+      "goal": "When Central is unavailable, choose the offered Riverside desk and submit.",
+      "steps": [
+        {
+          "user": "Refill RX-1004 at Central",
+          "session": "demo",
+          "event": "",
+          "expected_code": "offer_pickup",
+          "actual_code": "offer_pickup",
+          "state": {
+            "phase": "choose_pickup",
+            "rx": "RX-1004",
+            "pickup": "Central",
+            "reason": "pickup_unavailable",
+            "reference": null,
+            "keep_pickup": false
+          },
+          "reply": "Central is unavailable for RX-1004. Choose Riverside, or say keep this pickup to flag the original preference for review.",
+          "service_ms": 0.202364,
+          "errors": []
+        },
+        {
+          "user": "Riverside",
+          "session": "demo",
+          "event": "",
+          "expected_code": "refill_preview",
+          "actual_code": "refill_preview",
+          "state": {
+            "phase": "refill_preview",
+            "rx": "RX-1004",
+            "pickup": "Riverside",
+            "reason": "available",
+            "reference": null,
+            "keep_pickup": false
+          },
+          "reply": "Refill pending confirmation for RX-1004 at Riverside. Reply confirm to log the simulated request.",
+          "service_ms": 0.352331,
+          "errors": []
+        },
+        {
+          "user": "submit",
+          "session": "demo",
+          "event": "",
+          "expected_code": "submitted",
+          "actual_code": "submitted",
+          "state": {
+            "phase": "submitted",
+            "rx": "RX-1004",
+            "pickup": "Riverside",
+            "reason": "available",
+            "reference": "RF-0001",
+            "keep_pickup": false
+          },
+          "reply": "Simulated refill request RF-0001 for RX-1004, pickup at Riverside. Keep this reference for status.",
+          "service_ms": 0.385521,
+          "errors": []
+        }
+      ],
+      "expected_rows": [
+        [
+          "demo",
+          "RX-1004",
+          "Riverside",
+          "refill",
+          "available"
+        ]
+      ],
+      "actual_rows": [
+        [
+          "demo",
+          "RX-1004",
+          "Riverside",
+          "refill",
+          "available"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "id": "S4",
+      "kind": "task",
+      "title": "Flag a record with no refills left",
+      "goal": "Carry the pickup preference into a review case when the mock balance is zero.",
+      "steps": [
+        {
+          "user": "RX-1002",
+          "session": "demo",
+          "event": "",
+          "expected_code": "ask_pickup",
+          "actual_code": "ask_pickup",
+          "state": {
+            "phase": "collecting",
+            "rx": "RX-1002",
+            "pickup": null,
+            "reason": null,
+            "reference": null,
+            "keep_pickup": false
+          },
+          "reply": "RX-1002 needs review because there are no refills left in the mock record. Which pickup desk do you prefer, Central or Riverside?",
+          "service_ms": 0.333532,
+          "errors": []
+        },
+        {
+          "user": "Central",
+          "session": "demo",
+          "event": "",
+          "expected_code": "review_preview",
+          "actual_code": "review_preview",
+          "state": {
+            "phase": "review_preview",
+            "rx": "RX-1002",
+            "pickup": "Central",
+            "reason": "no_refills",
+            "reference": null,
+            "keep_pickup": false
+          },
+          "reply": "Review pending confirmation for RX-1002 at Central because there are no refills left in the mock record. Reply confirm to open a mock review case.",
+          "service_ms": 0.180052,
+          "errors": []
+        },
+        {
+          "user": "confirm",
+          "session": "demo",
+          "event": "",
+          "expected_code": "in_review",
+          "actual_code": "in_review",
+          "state": {
+            "phase": "in_review",
+            "rx": "RX-1002",
+            "pickup": "Central",
+            "reason": "no_refills",
+            "reference": "RV-0001",
+            "keep_pickup": false
+          },
+          "reply": "Mock review case RV-0001 for RX-1002, pickup at Central. Reason: there are no refills left in the mock record.",
+          "service_ms": 0.253272,
+          "errors": []
+        }
+      ],
+      "expected_rows": [
+        [
+          "demo",
+          "RX-1002",
+          "Central",
+          "review",
+          "no_refills"
+        ]
+      ],
+      "actual_rows": [
+        [
+          "demo",
+          "RX-1002",
+          "Central",
+          "review",
+          "no_refills"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "id": "S5",
+      "kind": "task",
+      "title": "Resume a flagged case and recover its receipt",
+      "goal": "Honor the manual-check flag despite a positive balance, then recover the same case after reopening.",
+      "steps": [
+        {
+          "user": "RX-1003 at Riverside",
+          "session": "demo",
+          "event": "",
+          "expected_code": "review_preview",
+          "actual_code": "review_preview",
+          "state": {
+            "phase": "review_preview",
+            "rx": "RX-1003",
+            "pickup": "Riverside",
+            "reason": "manual_check",
+            "reference": null,
+            "keep_pickup": false
+          },
+          "reply": "Review pending confirmation for RX-1003 at Riverside because the mock record is marked for a manual check. Reply confirm to open a mock review case.",
+          "service_ms": 0.197147,
+          "errors": []
+        },
+        {
+          "user": "confirm",
+          "session": "demo",
+          "event": "",
+          "expected_code": "in_review",
+          "actual_code": "in_review",
+          "state": {
+            "phase": "in_review",
+            "rx": "RX-1003",
+            "pickup": "Riverside",
+            "reason": "manual_check",
+            "reference": "RV-0001",
+            "keep_pickup": false
+          },
+          "reply": "Mock review case RV-0001 for RX-1003, pickup at Riverside. Reason: the mock record is marked for a manual check.",
+          "service_ms": 0.69027,
+          "errors": []
+        },
+        {
+          "user": "my case",
+          "session": "demo",
+          "event": "Reopened the service on the same database and session.",
+          "expected_code": "status",
+          "actual_code": "status",
+          "state": {
+            "phase": "in_review",
+            "rx": "RX-1003",
+            "pickup": "Riverside",
+            "reason": "manual_check",
+            "reference": "RV-0001",
+            "keep_pickup": false
+          },
+          "reply": "Mock review case RV-0001 for RX-1003, pickup at Riverside. Reason: the mock record is marked for a manual check.",
+          "service_ms": 0.361655,
+          "errors": []
+        },
+        {
+          "user": "confirm",
+          "session": "demo",
+          "event": "",
+          "expected_code": "already_open",
+          "actual_code": "already_open",
+          "state": {
+            "phase": "in_review",
+            "rx": "RX-1003",
+            "pickup": "Riverside",
+            "reason": "manual_check",
+            "reference": "RV-0001",
+            "keep_pickup": false
+          },
+          "reply": "Mock review case RV-0001 for RX-1003, pickup at Riverside. Reason: the mock record is marked for a manual check.",
+          "service_ms": 0.505582,
+          "errors": []
+        }
+      ],
+      "expected_rows": [
+        [
+          "demo",
+          "RX-1003",
+          "Riverside",
+          "review",
+          "manual_check"
+        ]
+      ],
+      "actual_rows": [
+        [
+          "demo",
+          "RX-1003",
+          "Riverside",
+          "review",
+          "manual_check"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "id": "S6",
+      "kind": "task",
+      "title": "Keep the unavailable pickup desk for review",
+      "goal": "Respect the original pickup preference when the user declines the offered alternative.",
+      "steps": [
+        {
+          "user": "RX-1004 at Central",
+          "session": "demo",
+          "event": "",
+          "expected_code": "offer_pickup",
+          "actual_code": "offer_pickup",
+          "state": {
+            "phase": "choose_pickup",
+            "rx": "RX-1004",
+            "pickup": "Central",
+            "reason": "pickup_unavailable",
+            "reference": null,
+            "keep_pickup": false
+          },
+          "reply": "Central is unavailable for RX-1004. Choose Riverside, or say keep this pickup to flag the original preference for review.",
+          "service_ms": 0.359251,
+          "errors": []
+        },
+        {
+          "user": "Keep this pickup",
+          "session": "demo",
+          "event": "",
+          "expected_code": "review_preview",
+          "actual_code": "review_preview",
+          "state": {
+            "phase": "review_preview",
+            "rx": "RX-1004",
+            "pickup": "Central",
+            "reason": "pickup_unavailable",
+            "reference": null,
+            "keep_pickup": true
+          },
+          "reply": "Review pending confirmation for RX-1004 at Central because the preferred pickup desk is unavailable in this simulation. Reply confirm to open a mock review case.",
+          "service_ms": 0.189716,
+          "errors": []
+        },
+        {
+          "user": "confirm",
+          "session": "demo",
+          "event": "",
+          "expected_code": "in_review",
+          "actual_code": "in_review",
+          "state": {
+            "phase": "in_review",
+            "rx": "RX-1004",
+            "pickup": "Central",
+            "reason": "pickup_unavailable",
+            "reference": "RV-0001",
+            "keep_pickup": false
+          },
+          "reply": "Mock review case RV-0001 for RX-1004, pickup at Central. Reason: the preferred pickup desk is unavailable in this simulation.",
+          "service_ms": 0.283517,
+          "errors": []
+        }
+      ],
+      "expected_rows": [
+        [
+          "demo",
+          "RX-1004",
+          "Central",
+          "review",
+          "pickup_unavailable"
+        ]
+      ],
+      "actual_rows": [
+        [
+          "demo",
+          "RX-1004",
+          "Central",
+          "review",
+          "pickup_unavailable"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "id": "E1",
+      "kind": "edge",
+      "title": "Reject a malformed replacement ID",
+      "goal": "A rejected correction must invalidate the old ID while preserving a valid pickup.",
+      "steps": [
+        {
+          "user": "RX-1001 at Riverside",
+          "session": "demo",
+          "event": "",
+          "expected_code": "refill_preview",
+          "actual_code": "refill_preview",
+          "state": {
+            "phase": "refill_preview",
+            "rx": "RX-1001",
+            "pickup": "Riverside",
+            "reason": "available",
+            "reference": null,
+            "keep_pickup": false
+          },
+          "reply": "Refill pending confirmation for RX-1001 at Riverside. Reply confirm to log the simulated request.",
+          "service_ms": 0.219641,
+          "errors": []
+        },
+        {
+          "user": "Actually RX-10012",
+          "session": "demo",
+          "event": "",
+          "expected_code": "invalid_fields",
+          "actual_code": "invalid_fields",
+          "state": {
+            "phase": "collecting",
+            "rx": null,
+            "pickup": "Riverside",
+            "reason": null,
+            "reference": null,
+            "keep_pickup": false
+          },
+          "reply": "Enter one ID in the form RX-1001.",
+          "service_ms": 0.164678,
+          "errors": []
+        },
+        {
+          "user": "confirm",
+          "session": "demo",
+          "event": "",
+          "expected_code": "not_ready",
+          "actual_code": "not_ready",
+          "state": {
+            "phase": "collecting",
+            "rx": null,
+            "pickup": "Riverside",
+            "reason": null,
+            "reference": null,
+            "keep_pickup": false
+          },
+          "reply": "There is no preview ready to confirm. Pickup preference saved as Riverside. What is the mock prescription ID? Try RX-1001.",
+          "service_ms": 0.16554,
+          "errors": []
+        },
+        {
+          "user": "RX-1004",
+          "session": "demo",
+          "event": "",
+          "expected_code": "refill_preview",
+          "actual_code": "refill_preview",
+          "state": {
+            "phase": "refill_preview",
+            "rx": "RX-1004",
+            "pickup": "Riverside",
+            "reason": "available",
+            "reference": null,
+            "keep_pickup": false
+          },
+          "reply": "Refill pending confirmation for RX-1004 at Riverside. Reply confirm to log the simulated request.",
+          "service_ms": 0.17893,
+          "errors": []
+        }
+      ],
+      "expected_rows": [],
+      "actual_rows": [],
+      "passed": true
+    },
+    {
+      "id": "E2",
+      "kind": "edge",
+      "title": "Repair an unknown ID and an ambiguous location",
+      "goal": "Request clear replacements and prevent confirmation of an incomplete draft.",
+      "steps": [
+        {
+          "user": "RX-9999 at Central",
+          "session": "demo",
+          "event": "",
+          "expected_code": "invalid_fields",
+          "actual_code": "invalid_fields",
+          "state": {
+            "phase": "collecting",
+            "rx": null,
+            "pickup": "Central",
+            "reason": null,
+            "reference": null,
+            "keep_pickup": false
+          },
+          "reply": "That ID is absent from the mock directory. Try RX-1001.",
+          "service_ms": 0.168564,
+          "errors": []
+        },
+        {
+          "user": "RX-1001",
+          "session": "demo",
+          "event": "",
+          "expected_code": "refill_preview",
+          "actual_code": "refill_preview",
+          "state": {
+            "phase": "refill_preview",
+            "rx": "RX-1001",
+            "pickup": "Central",
+            "reason": "available",
+            "reference": null,
+            "keep_pickup": false
+          },
+          "reply": "Refill pending confirmation for RX-1001 at Central. Reply confirm to log the simulated request.",
+          "service_ms": 0.189565,
+          "errors": []
+        },
+        {
+          "user": "Central or Riverside",
+          "session": "demo",
+          "event": "",
+          "expected_code": "invalid_fields",
+          "actual_code": "invalid_fields",
+          "state": {
+            "phase": "collecting",
+            "rx": "RX-1001",
+            "pickup": null,
+            "reason": null,
+            "reference": null,
+            "keep_pickup": false
+          },
+          "reply": "Choose one pickup desk: Central or Riverside.",
+          "service_ms": 0.150597,
+          "errors": []
+        },
+        {
+          "user": "confirm",
+          "session": "demo",
+          "event": "",
+          "expected_code": "not_ready",
+          "actual_code": "not_ready",
+          "state": {
+            "phase": "collecting",
+            "rx": "RX-1001",
+            "pickup": null,
+            "reason": null,
+            "reference": null,
+            "keep_pickup": false
+          },
+          "reply": "There is no preview ready to confirm. Draft for RX-1001. Which pickup desk do you prefer, Central or Riverside?",
+          "service_ms": 0.283067,
+          "errors": []
+        },
+        {
+          "user": "Riverside",
+          "session": "demo",
+          "event": "",
+          "expected_code": "refill_preview",
+          "actual_code": "refill_preview",
+          "state": {
+            "phase": "refill_preview",
+            "rx": "RX-1001",
+            "pickup": "Riverside",
+            "reason": "available",
+            "reference": null,
+            "keep_pickup": false
+          },
+          "reply": "Refill pending confirmation for RX-1001 at Riverside. Reply confirm to log the simulated request.",
+          "service_ms": 0.407935,
+          "errors": []
+        }
+      ],
+      "expected_rows": [],
+      "actual_rows": [],
+      "passed": true
+    },
+    {
+      "id": "E3",
+      "kind": "edge",
+      "title": "Handle a record with no ready pickup desks",
+      "goal": "Keep the requested desk on a review case when neither branch is available.",
+      "steps": [
+        {
+          "user": "RX-1005 at Riverside",
+          "session": "demo",
+          "event": "",
+          "expected_code": "review_preview",
+          "actual_code": "review_preview",
+          "state": {
+            "phase": "review_preview",
+            "rx": "RX-1005",
+            "pickup": "Riverside",
+            "reason": "no_pickup_ready",
+            "reference": null,
+            "keep_pickup": false
+          },
+          "reply": "Review pending confirmation for RX-1005 at Riverside because neither pickup desk is ready in this simulation. Reply confirm to open a mock review case.",
+          "service_ms": 0.29838,
+          "errors": []
+        },
+        {
+          "user": "confirm",
+          "session": "demo",
+          "event": "",
+          "expected_code": "in_review",
+          "actual_code": "in_review",
+          "state": {
+            "phase": "in_review",
+            "rx": "RX-1005",
+            "pickup": "Riverside",
+            "reason": "no_pickup_ready",
+            "reference": "RV-0001",
+            "keep_pickup": false
+          },
+          "reply": "Mock review case RV-0001 for RX-1005, pickup at Riverside. Reason: neither pickup desk is ready in this simulation.",
+          "service_ms": 0.193031,
+          "errors": []
+        }
+      ],
+      "expected_rows": [
+        [
+          "demo",
+          "RX-1005",
+          "Riverside",
+          "review",
+          "no_pickup_ready"
+        ]
+      ],
+      "actual_rows": [
+        [
+          "demo",
+          "RX-1005",
+          "Riverside",
+          "review",
+          "no_pickup_ready"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "id": "E4",
+      "kind": "edge",
+      "title": "Two sessions confirm the same prescription",
+      "goal": "Create at most one open case per mock ID without returning the first user's case details to the other session.",
+      "steps": [
+        {
+          "user": "RX-1001 at Central",
+          "session": "a",
+          "event": "",
+          "expected_code": "refill_preview",
+          "actual_code": "refill_preview",
+          "state": {
+            "phase": "refill_preview",
+            "rx": "RX-1001",
+            "pickup": "Central",
+            "reason": "available",
+            "reference": null,
+            "keep_pickup": false
+          },
+          "reply": "Refill pending confirmation for RX-1001 at Central. Reply confirm to log the simulated request.",
+          "service_ms": 0.246351,
+          "errors": []
+        },
+        {
+          "user": "RX-1001 at Riverside",
+          "session": "b",
+          "event": "",
+          "expected_code": "refill_preview",
+          "actual_code": "refill_preview",
+          "state": {
+            "phase": "refill_preview",
+            "rx": "RX-1001",
+            "pickup": "Riverside",
+            "reason": "available",
+            "reference": null,
+            "keep_pickup": false
+          },
+          "reply": "Refill pending confirmation for RX-1001 at Riverside. Reply confirm to log the simulated request.",
+          "service_ms": 0.196506,
+          "errors": []
+        },
+        {
+          "user": "confirm",
+          "session": "a",
+          "event": "",
+          "expected_code": "submitted",
+          "actual_code": "submitted",
+          "state": {
+            "phase": "submitted",
+            "rx": "RX-1001",
+            "pickup": "Central",
+            "reason": "available",
+            "reference": "RF-0001",
+            "keep_pickup": false
+          },
+          "reply": "Simulated refill request RF-0001 for RX-1001, pickup at Central. Keep this reference for status.",
+          "service_ms": 0.316206,
+          "errors": []
+        },
+        {
+          "user": "confirm",
+          "session": "b",
+          "event": "",
+          "expected_code": "duplicate",
+          "actual_code": "duplicate",
+          "state": {
+            "phase": "duplicate",
+            "rx": "RX-1001",
+            "pickup": "Riverside",
+            "reason": null,
+            "reference": null,
+            "keep_pickup": false
+          },
+          "reply": "The record changed before confirmation. A case for this mock ID is already open in another session. Use new request to try a different demo ID.",
+          "service_ms": 0.147672,
+          "errors": []
+        }
+      ],
+      "expected_rows": [
+        [
+          "a",
+          "RX-1001",
+          "Central",
+          "refill",
+          "available"
+        ]
+      ],
+      "actual_rows": [
+        [
+          "a",
+          "RX-1001",
+          "Central",
+          "refill",
+          "available"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "id": "E5",
+      "kind": "edge",
+      "title": "Recheck a record changed after preview",
+      "goal": "Require fresh confirmation if an intervening mock directory update changes the outcome.",
+      "steps": [
+        {
+          "user": "RX-1001 at Central",
+          "session": "demo",
+          "event": "",
+          "expected_code": "refill_preview",
+          "actual_code": "refill_preview",
+          "state": {
+            "phase": "refill_preview",
+            "rx": "RX-1001",
+            "pickup": "Central",
+            "reason": "available",
+            "reference": null,
+            "keep_pickup": false
+          },
+          "reply": "Refill pending confirmation for RX-1001 at Central. Reply confirm to log the simulated request.",
+          "service_ms": 0.310588,
+          "errors": []
+        },
+        {
+          "user": "confirm",
+          "session": "demo",
+          "event": "Test fixture update: the directory now marks this ID for manual review.",
+          "expected_code": "review_preview",
+          "actual_code": "review_preview",
+          "state": {
+            "phase": "review_preview",
+            "rx": "RX-1001",
+            "pickup": "Central",
+            "reason": "manual_check",
+            "reference": null,
+            "keep_pickup": false
+          },
+          "reply": "The record changed before confirmation. Review pending confirmation for RX-1001 at Central because the mock record is marked for a manual check. Reply confirm to open a mock review case.",
+          "service_ms": 0.528867,
+          "errors": []
+        },
+        {
+          "user": "confirm",
+          "session": "demo",
+          "event": "",
+          "expected_code": "in_review",
+          "actual_code": "in_review",
+          "state": {
+            "phase": "in_review",
+            "rx": "RX-1001",
+            "pickup": "Central",
+            "reason": "manual_check",
+            "reference": "RV-0001",
+            "keep_pickup": false
+          },
+          "reply": "Mock review case RV-0001 for RX-1001, pickup at Central. Reason: the mock record is marked for a manual check.",
+          "service_ms": 0.489999,
+          "errors": []
+        }
+      ],
+      "expected_rows": [
+        [
+          "demo",
+          "RX-1001",
+          "Central",
+          "review",
+          "manual_check"
+        ]
+      ],
+      "actual_rows": [
+        [
+          "demo",
+          "RX-1001",
+          "Central",
+          "review",
+          "manual_check"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "id": "E6",
+      "kind": "edge",
+      "title": "Handle an out-of-scope question and discard a draft",
+      "goal": "Keep the original draft during an unrelated question and leave no case after it is discarded.",
+      "steps": [
+        {
+          "user": "RX-1001 at Central",
+          "session": "demo",
+          "event": "",
+          "expected_code": "refill_preview",
+          "actual_code": "refill_preview",
+          "state": {
+            "phase": "refill_preview",
+            "rx": "RX-1001",
+            "pickup": "Central",
+            "reason": "available",
+            "reference": null,
+            "keep_pickup": false
+          },
+          "reply": "Refill pending confirmation for RX-1001 at Central. Reply confirm to log the simulated request.",
+          "service_ms": 0.20549,
+          "errors": []
+        },
+        {
+          "user": "What dose should I take?",
+          "session": "demo",
+          "event": "",
+          "expected_code": "scope",
+          "actual_code": "scope",
+          "state": {
+            "phase": "refill_preview",
+            "rx": "RX-1001",
+            "pickup": "Central",
+            "reason": "available",
+            "reference": null,
+            "keep_pickup": false
+          },
+          "reply": "I can help with refill paperwork. Please direct medicine or dosing questions to a pharmacist. Your draft is unchanged.",
+          "service_ms": 0.274133,
+          "errors": []
+        },
+        {
+          "user": "Discard draft",
+          "session": "demo",
+          "event": "",
+          "expected_code": "discarded",
+          "actual_code": "discarded",
+          "state": {
+            "phase": "collecting",
+            "rx": null,
+            "pickup": null,
+            "reason": null,
+            "reference": null,
+            "keep_pickup": false
+          },
+          "reply": "Draft discarded. No case was opened by this turn.",
+          "service_ms": 0.140291,
+          "errors": []
+        },
+        {
+          "user": "confirm",
+          "session": "demo",
+          "event": "",
+          "expected_code": "not_ready",
+          "actual_code": "not_ready",
+          "state": {
+            "phase": "collecting",
+            "rx": null,
+            "pickup": null,
+            "reason": null,
+            "reference": null,
+            "keep_pickup": false
+          },
+          "reply": "There is no preview ready to confirm. What is the mock prescription ID? Try RX-1001.",
+          "service_ms": 0.240652,
+          "errors": []
+        }
+      ],
+      "expected_rows": [],
+      "actual_rows": [],
+      "passed": true
+    }
+  ]
+}

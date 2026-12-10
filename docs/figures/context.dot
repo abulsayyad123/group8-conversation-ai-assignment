@@ -1,0 +1,12 @@
+digraph context {
+ graph [rankdir=TB,bgcolor="white",pad="0.1",ranksep="0.4"];
+ node [shape=box,style="rounded,filled",fillcolor="#eef5f5",fontname="DejaVu Sans",fontsize=12,margin="0.15,0.12",color="#397573"];
+ edge [fontname="DejaVu Sans",fontsize=10,color="#617581"];
+ requester [label="Requesting user\nMock ID and pickup preference"];
+ app [label="RefillDesk\nLocal conversation and request handling"];
+ records [shape=cylinder,label="Synthetic directory and case register"];
+ reviewer [label="Demonstrator / simulated reviewer\nCLI review queue"];
+ requester -> app [dir=both, label="messages and replies"];
+ app -> records [label="lookup and persist"];
+ app -> reviewer [label="flagged cases"];
+}

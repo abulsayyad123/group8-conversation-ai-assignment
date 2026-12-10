@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RefillDesk · Prescription refill requests</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top"><div class="brand"><span aria-hidden="true">Rx</span>RefillDesk</div><span>Group 8 · Local simulation</span></header>
+<main>
+  <h1>Prescription refill requests</h1>
+  <p class="intro">Use a mock prescription ID to request a refill or send a case for review.</p>
+  <div class="layout">
+    <section class="conversation panel">
+      <h2>Conversation</h2>
+      <div class="history" role="log" aria-label="Recent actions and replies">$history</div>
+      <form method="post" action="/message" class="composer">
+        <label for="message">Your message</label>
+        <div><input id="message" name="message" maxlength="300" required autocomplete="off" placeholder="e.g. Refill RX-1001 at Central"><button>Send</button></div>
+      </form>
+      <form method="post" action="/message" class="shortcuts" aria-label="Suggested replies">$shortcuts</form>
+    </section>
+    <aside>
+      <section class="panel"><h2>Current request</h2><p class="phase">$phase</p><dl>$details</dl></section>
+      <section class="panel"><h2>Practice IDs</h2><p class="hint">All records and pickup desks are fictional.</p>
+        <ul class="examples"><li><code>RX-1001</code> Available at both desks</li><li><code>RX-1002</code> No refills left</li><li><code>RX-1003</code> Manual check recorded</li><li><code>RX-1004</code> Riverside pickup only</li><li><code>RX-1005</code> No ready pickup desk</li></ul>
+      </section>
+    </aside>
+  </div>
+</main>
+</body>
+</html>

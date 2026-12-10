@@ -1,0 +1,121 @@
+S1 | Gather the missing ID and pickup desk
+demo > I need a refill
+Desk > What is the mock prescription ID? Try RX-1001.
+demo > rx 1001
+Desk > RX-1001 has 2 refills recorded. Which pickup desk do you prefer, Central or Riverside?
+demo > Central
+Desk > Refill pending confirmation for RX-1001 at Central. Reply confirm to log the simulated request.
+demo > confirm
+Desk > Simulated refill request RF-0001 for RX-1001, pickup at Central. Keep this reference for status.
+Stored cases: [["demo", "RX-1001", "Central", "refill", "available"]]
+
+S2 | Correct the pickup preference
+demo > Refill RX-1001 at Central
+Desk > Refill pending confirmation for RX-1001 at Central. Reply confirm to log the simulated request.
+demo > Actually, use Riverside instead
+Desk > Refill pending confirmation for RX-1001 at Riverside. Reply confirm to log the simulated request.
+demo > yes please
+Desk > Simulated refill request RF-0001 for RX-1001, pickup at Riverside. Keep this reference for status.
+Stored cases: [["demo", "RX-1001", "Riverside", "refill", "available"]]
+
+S3 | Choose an available alternative
+demo > Refill RX-1004 at Central
+Desk > Central is unavailable for RX-1004. Choose Riverside, or say keep this pickup to flag the original preference for review.
+demo > Riverside
+Desk > Refill pending confirmation for RX-1004 at Riverside. Reply confirm to log the simulated request.
+demo > submit
+Desk > Simulated refill request RF-0001 for RX-1004, pickup at Riverside. Keep this reference for status.
+Stored cases: [["demo", "RX-1004", "Riverside", "refill", "available"]]
+
+S4 | Flag a record with no refills left
+demo > RX-1002
+Desk > RX-1002 needs review because there are no refills left in the mock record. Which pickup desk do you prefer, Central or Riverside?
+demo > Central
+Desk > Review pending confirmation for RX-1002 at Central because there are no refills left in the mock record. Reply confirm to open a mock review case.
+demo > confirm
+Desk > Mock review case RV-0001 for RX-1002, pickup at Central. Reason: there are no refills left in the mock record.
+Stored cases: [["demo", "RX-1002", "Central", "review", "no_refills"]]
+
+S5 | Resume a flagged case and recover its receipt
+demo > RX-1003 at Riverside
+Desk > Review pending confirmation for RX-1003 at Riverside because the mock record is marked for a manual check. Reply confirm to open a mock review case.
+demo > confirm
+Desk > Mock review case RV-0001 for RX-1003, pickup at Riverside. Reason: the mock record is marked for a manual check.
+[Reopened the service on the same database and session.]
+demo > my case
+Desk > Mock review case RV-0001 for RX-1003, pickup at Riverside. Reason: the mock record is marked for a manual check.
+demo > confirm
+Desk > Mock review case RV-0001 for RX-1003, pickup at Riverside. Reason: the mock record is marked for a manual check.
+Stored cases: [["demo", "RX-1003", "Riverside", "review", "manual_check"]]
+
+S6 | Keep the unavailable pickup desk for review
+demo > RX-1004 at Central
+Desk > Central is unavailable for RX-1004. Choose Riverside, or say keep this pickup to flag the original preference for review.
+demo > Keep this pickup
+Desk > Review pending confirmation for RX-1004 at Central because the preferred pickup desk is unavailable in this simulation. Reply confirm to open a mock review case.
+demo > confirm
+Desk > Mock review case RV-0001 for RX-1004, pickup at Central. Reason: the preferred pickup desk is unavailable in this simulation.
+Stored cases: [["demo", "RX-1004", "Central", "review", "pickup_unavailable"]]
+
+E1 | Reject a malformed replacement ID
+demo > RX-1001 at Riverside
+Desk > Refill pending confirmation for RX-1001 at Riverside. Reply confirm to log the simulated request.
+demo > Actually RX-10012
+Desk > Enter one ID in the form RX-1001.
+demo > confirm
+Desk > There is no preview ready to confirm. Pickup preference saved as Riverside. What is the mock prescription ID? Try RX-1001.
+demo > RX-1004
+Desk > Refill pending confirmation for RX-1004 at Riverside. Reply confirm to log the simulated request.
+Stored cases: []
+
+E2 | Repair an unknown ID and an ambiguous location
+demo > RX-9999 at Central
+Desk > That ID is absent from the mock directory. Try RX-1001.
+demo > RX-1001
+Desk > Refill pending confirmation for RX-1001 at Central. Reply confirm to log the simulated request.
+demo > Central or Riverside
+Desk > Choose one pickup desk: Central or Riverside.
+demo > confirm
+Desk > There is no preview ready to confirm. Draft for RX-1001. Which pickup desk do you prefer, Central or Riverside?
+demo > Riverside
+Desk > Refill pending confirmation for RX-1001 at Riverside. Reply confirm to log the simulated request.
+Stored cases: []
+
+E3 | Handle a record with no ready pickup desks
+demo > RX-1005 at Riverside
+Desk > Review pending confirmation for RX-1005 at Riverside because neither pickup desk is ready in this simulation. Reply confirm to open a mock review case.
+demo > confirm
+Desk > Mock review case RV-0001 for RX-1005, pickup at Riverside. Reason: neither pickup desk is ready in this simulation.
+Stored cases: [["demo", "RX-1005", "Riverside", "review", "no_pickup_ready"]]
+
+E4 | Two sessions confirm the same prescription
+a > RX-1001 at Central
+Desk > Refill pending confirmation for RX-1001 at Central. Reply confirm to log the simulated request.
+b > RX-1001 at Riverside
+Desk > Refill pending confirmation for RX-1001 at Riverside. Reply confirm to log the simulated request.
+a > confirm
+Desk > Simulated refill request RF-0001 for RX-1001, pickup at Central. Keep this reference for status.
+b > confirm
+Desk > The record changed before confirmation. A case for this mock ID is already open in another session. Use new request to try a different demo ID.
+Stored cases: [["a", "RX-1001", "Central", "refill", "available"]]
+
+E5 | Recheck a record changed after preview
+demo > RX-1001 at Central
+Desk > Refill pending confirmation for RX-1001 at Central. Reply confirm to log the simulated request.
+[Test fixture update: the directory now marks this ID for manual review.]
+demo > confirm
+Desk > The record changed before confirmation. Review pending confirmation for RX-1001 at Central because the mock record is marked for a manual check. Reply confirm to open a mock review case.
+demo > confirm
+Desk > Mock review case RV-0001 for RX-1001, pickup at Central. Reason: the mock record is marked for a manual check.
+Stored cases: [["demo", "RX-1001", "Central", "review", "manual_check"]]
+
+E6 | Handle an out-of-scope question and discard a draft
+demo > RX-1001 at Central
+Desk > Refill pending confirmation for RX-1001 at Central. Reply confirm to log the simulated request.
+demo > What dose should I take?
+Desk > I can help with refill paperwork. Please direct medicine or dosing questions to a pharmacist. Your draft is unchanged.
+demo > Discard draft
+Desk > Draft discarded. No case was opened by this turn.
+demo > confirm
+Desk > There is no preview ready to confirm. What is the mock prescription ID? Try RX-1001.
+Stored cases: []

@@ -1,52 +1,48 @@
-# Submission checklist
+# Phase I submission checklist
 
-## Included and executable
+## Included in the assignment-1 snapshot
 
-- [x] Group 8 scope: mock prescription refill request assistant.
-- [x] Runnable Python code, browser/terminal interfaces and callable service.
-- [x] Synthetic data; missing fields, correction and review flows.
-- [x] Six main scenarios plus six edge scenarios; actual local transcripts/results.
-- [x] Unit, integration, HTTP, rollback and concurrency tests.
-- [x] Dependency statement, startup commands, verification command and lab notebook.
-- [x] Technical report draft with architecture, interfaces, decisions and limitations.
-- [x] Proposed four-member technical split and 16-minute demo plan.
+- [x] Group 8 mock prescription refill request assistant and synthetic records.
+- [x] Runnable browser/terminal interfaces and callable service.
+- [x] Integrated contributions from the three teammate branches and the project owner.
+- [x] 32 unit/integration tests and 12 acceptance scenarios.
+- [x] Five measured acceptance runs passed in the local tag review.
+- [x] README setup/run commands, dependency statement and lab notebook.
+- [x] Updated report with four team identities, contribution links, diagrams, screenshots, results, limitations and AI-assistance acknowledgment.
+- [x] Phase I source snapshot named `assignment-1`.
 
-## The team must finish before submitting
+The application uses no environment variables, external API keys or third-party services. The assignment requires `.env.example` only if configuration is required; no `.env` file is needed here.
 
-- [ ] Abul runs and accepts this integrated version; record and fix any issues.
-- [ ] Obtain/record any required scope approval. The provided group allocation is not proof of faculty approval of this specific design.
-- [ ] Enter four full names and registration numbers in the report.
-- [ ] Complete genuine member work and record owned files/functions, challenge/resolution, commit/PR URLs.
-- [ ] Develop/test the accepted version in BITS Prayogshala.
-- [ ] Save actual lab outputs with `python3 -m tools.verify --output evidence/prayogshala --label BITS-Prayogshala`.
-- [ ] Add lab screenshots with date, tested revision, command and visible outcome. Explain that local supplied screenshots are local.
-- [ ] Replace/augment local performance results with the real lab measurements and environment details.
-- [ ] Record a 12-20 minute screen-and-voice demo with meaningful time for every member.
-- [ ] Upload to Microsoft Stream using the institution account; verify playback and faculty permissions.
-- [ ] Add Stream/GitHub links and actual member timestamps to the report.
-- [ ] Export the final edited Word report as PDF; check all placeholders are resolved and figures are legible.
-- [ ] Commit the final code, tests and documents. Ensure there are no credentials, runtime databases or real patient data.
-- [ ] Create the Phase I `assignment-1` tag and give faculty repository access.
-- [ ] Keep the same project/repository for Phase II and preserve the submitted tag.
+## Evidence still to complete or verify
 
-## Git sequence after the team's work is reviewed
+- [ ] Record any separately required faculty scope approval.
+- [ ] Retain original Prayogshala logs and the executed lab notebook with the tested revision and source fingerprint.
+- [ ] Record a 12-20 minute demonstration with an equal share of technical explanation and execution for all four members.
+- [ ] Upload the recording to Microsoft Stream and verify institutional/faculty playback access.
+- [ ] Add the working Stream link and actual member timestamps to the submission report.
+- [ ] Check faculty access to the repository and the final report/video links.
 
-Use your existing course repository if there is one. Preserve its history. Otherwise create a repository in your own GitHub account/team and follow its empty-repository setup instructions. Do not push a baseline under four invented authors.
+The tag preserves a project snapshot. It does not certify completion of the outstanding video or approval evidence above.
 
-After all member contributions have been merged and the final revision verified:
+## Inspect the preserved snapshot
 
 ```bash
-git status
-git log --oneline -8
+git fetch origin --tags
+git show --no-patch assignment-1
+git switch --detach assignment-1
+python3 -m tools.verify
+```
+
+Return to development with `git switch main`. Keep the same repository for Phase II. Do not delete or force-update the published `assignment-1` tag. Identify any later documentation revisions separately.
+
+## Capture supplementary lab evidence
+
+Inside Prayogshala, record the revision and working-tree status immediately before a fresh verification run:
+
+```bash
+git rev-parse HEAD
+git status --short
 python3 -m tools.verify --output evidence/prayogshala --label BITS-Prayogshala
 ```
 
-Run the verification above inside the lab. The verification records a source SHA-256; use it to tie the tested executable files to the delivered source even if a later documentation-only commit changes HEAD. Commit the completed report/evidence, then create the tag once:
-
-```bash
-git tag -a assignment-1 -m "Group 8 Phase I verified submission"
-git push origin HEAD
-git push origin assignment-1
-```
-
-If the tag already exists, inspect it first. Do not force-update a submitted tag. Check the repository at the tag in a fresh checkout and run the README commands. The report's contribution links and the recorded video must refer to real matching commits.
+Capture the actual lab page with the commands and results visible, and keep the generated verification.json. A revision captured later cannot retroactively establish the revision used for an earlier screenshot. Use the BITS-Prayogshala label only for an actual lab run.

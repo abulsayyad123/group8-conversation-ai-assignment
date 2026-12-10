@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "prescriptions": [
+    {"rx": "RX-1001", "refills": 2, "manual_review": false, "ready_at": ["Central", "Riverside"]},
+    {"rx": "RX-1002", "refills": 0, "manual_review": false, "ready_at": ["Central", "Riverside"]},
+    {"rx": "RX-1003", "refills": 1, "manual_review": true,  "ready_at": ["Central", "Riverside"]},
+    {"rx": "RX-1004", "refills": 1, "manual_review": false, "ready_at": ["Riverside"]},
+    {"rx": "RX-1005", "refills": 1, "manual_review": false, "ready_at": []}
+  ]
+}

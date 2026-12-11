@@ -1,6 +1,6 @@
 {
-  "timestamp_utc": "2026-12-04T14:50:20.420518+00:00",
-  "execution_label": "local-preparation",
+  "timestamp_utc": "2026-12-11T04:53:19.069645+00:00",
+  "execution_label": "local",
   "label_is_user_supplied": true,
   "exit_codes": {
     "unittest.txt": 0,
@@ -9,6 +9,6 @@
   "passed": true,
   "source_sha256": "fb2f68d574b5d88994699c37c2a3570da6ae8970a0c9a967d19e3d5eca65e570",
   "source_files": 23,
-  "git_commit": null,
-  "git_dirty": null
+  "git_commit": "cbb1a77cc87b95de93e1ff8f49f0af7b3b8fb318",
+  "git_dirty": true
 }

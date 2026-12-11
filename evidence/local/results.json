@@ -1,15 +1,15 @@
 {
   "environment": {
-    "python": "3.12.16",
-    "sqlite": "3.53.1",
-    "system": "Linux",
-    "machine": "x86_64",
+    "python": "3.11.14",
+    "sqlite": "3.51.1",
+    "system": "Darwin",
+    "machine": "arm64",
     "fixture_sha256": "fd014676233bc6521baa7b46d49e03e1cf8ca8e9c7db5c3bba4ac7f464ad147f",
     "workload_sha256": "1efc9edb10b54c709a6a137893ffdc6b63418ea10f59cfbe1cff6c0aca446f16",
     "source_sha256": "fb2f68d574b5d88994699c37c2a3570da6ae8970a0c9a967d19e3d5eca65e570",
     "source_files": 23,
-    "git_commit": null,
-    "git_dirty": null
+    "git_commit": "cbb1a77cc87b95de93e1ff8f49f0af7b3b8fb318",
+    "git_dirty": true
   },
   "warmup_passed": true,
   "warmup_failures": [],
@@ -23,8 +23,8 @@
     12
   ],
   "samples": 210,
-  "p50_ms": 0.201,
-  "p95_ms": 0.443,
+  "p50_ms": 0.323,
+  "p95_ms": 0.776,
   "cases": [
     {
       "id": "S1",
@@ -47,7 +47,7 @@
             "keep_pickup": false
           },
           "reply": "What is the mock prescription ID? Try RX-1001.",
-          "service_ms": 0.169926,
+          "service_ms": 0.296,
           "errors": []
         },
         {
@@ -65,7 +65,7 @@
             "keep_pickup": false
           },
           "reply": "RX-1001 has 2 refills recorded. Which pickup desk do you prefer, Central or Riverside?",
-          "service_ms": 0.442627,
+          "service_ms": 0.307416,
           "errors": []
         },
         {
@@ -83,7 +83,7 @@
             "keep_pickup": false
           },
           "reply": "Refill pending confirmation for RX-1001 at Central. Reply confirm to log the simulated request.",
-          "service_ms": 0.202315,
+          "service_ms": 0.296333,
           "errors": []
         },
         {
@@ -101,7 +101,7 @@
             "keep_pickup": false
           },
           "reply": "Simulated refill request RF-0001 for RX-1001, pickup at Central. Keep this reference for status.",
-          "service_ms": 0.187092,
+          "service_ms": 0.334875,
           "errors": []
         }
       ],
@@ -146,7 +146,7 @@
             "keep_pickup": false
           },
           "reply": "Refill pending confirmation for RX-1001 at Central. Reply confirm to log the simulated request.",
-          "service_ms": 0.363047,
+          "service_ms": 0.499625,
           "errors": []
         },
         {
@@ -164,7 +164,7 @@
             "keep_pickup": false
           },
           "reply": "Refill pending confirmation for RX-1001 at Riverside. Reply confirm to log the simulated request.",
-          "service_ms": 0.34539,
+          "service_ms": 0.3195,
           "errors": []
         },
         {
@@ -182,7 +182,7 @@
             "keep_pickup": false
           },
           "reply": "Simulated refill request RF-0001 for RX-1001, pickup at Riverside. Keep this reference for status.",
-          "service_ms": 0.198219,
+          "service_ms": 0.32,
           "errors": []
         }
       ],
@@ -227,7 +227,7 @@
             "keep_pickup": false
           },
           "reply": "Central is unavailable for RX-1004. Choose Riverside, or say keep this pickup to flag the original preference for review.",
-          "service_ms": 0.202364,
+          "service_ms": 0.307833,
           "errors": []
         },
         {
@@ -245,7 +245,7 @@
             "keep_pickup": false
           },
           "reply": "Refill pending confirmation for RX-1004 at Riverside. Reply confirm to log the simulated request.",
-          "service_ms": 0.352331,
+          "service_ms": 0.354333,
           "errors": []
         },
         {
@@ -263,7 +263,7 @@
             "keep_pickup": false
           },
           "reply": "Simulated refill request RF-0001 for RX-1004, pickup at Riverside. Keep this reference for status.",
-          "service_ms": 0.385521,
+          "service_ms": 0.335,
           "errors": []
         }
       ],
@@ -308,7 +308,7 @@
             "keep_pickup": false
           },
           "reply": "RX-1002 needs review because there are no refills left in the mock record. Which pickup desk do you prefer, Central or Riverside?",
-          "service_ms": 0.333532,
+          "service_ms": 0.302667,
           "errors": []
         },
         {
@@ -326,7 +326,7 @@
             "keep_pickup": false
           },
           "reply": "Review pending confirmation for RX-1002 at Central because there are no refills left in the mock record. Reply confirm to open a mock review case.",
-          "service_ms": 0.180052,
+          "service_ms": 0.322125,
           "errors": []
         },
         {
@@ -344,7 +344,7 @@
             "keep_pickup": false
           },
           "reply": "Mock review case RV-0001 for RX-1002, pickup at Central. Reason: there are no refills left in the mock record.",
-          "service_ms": 0.253272,
+          "service_ms": 0.335291,
           "errors": []
         }
       ],
@@ -389,7 +389,7 @@
             "keep_pickup": false
           },
           "reply": "Review pending confirmation for RX-1003 at Riverside because the mock record is marked for a manual check. Reply confirm to open a mock review case.",
-          "service_ms": 0.197147,
+          "service_ms": 0.278083,
           "errors": []
         },
         {
@@ -407,7 +407,7 @@
             "keep_pickup": false
           },
           "reply": "Mock review case RV-0001 for RX-1003, pickup at Riverside. Reason: the mock record is marked for a manual check.",
-          "service_ms": 0.69027,
+          "service_ms": 0.305708,
           "errors": []
         },
         {
@@ -425,7 +425,7 @@
             "keep_pickup": false
           },
           "reply": "Mock review case RV-0001 for RX-1003, pickup at Riverside. Reason: the mock record is marked for a manual check.",
-          "service_ms": 0.361655,
+          "service_ms": 0.327041,
           "errors": []
         },
         {
@@ -443,7 +443,7 @@
             "keep_pickup": false
           },
           "reply": "Mock review case RV-0001 for RX-1003, pickup at Riverside. Reason: the mock record is marked for a manual check.",
-          "service_ms": 0.505582,
+          "service_ms": 0.298584,
           "errors": []
         }
       ],
@@ -488,7 +488,7 @@
             "keep_pickup": false
           },
           "reply": "Central is unavailable for RX-1004. Choose Riverside, or say keep this pickup to flag the original preference for review.",
-          "service_ms": 0.359251,
+          "service_ms": 0.322208,
           "errors": []
         },
         {
@@ -506,7 +506,7 @@
             "keep_pickup": true
           },
           "reply": "Review pending confirmation for RX-1004 at Central because the preferred pickup desk is unavailable in this simulation. Reply confirm to open a mock review case.",
-          "service_ms": 0.189716,
+          "service_ms": 0.326417,
           "errors": []
         },
         {
@@ -524,7 +524,7 @@
             "keep_pickup": false
           },
           "reply": "Mock review case RV-0001 for RX-1004, pickup at Central. Reason: the preferred pickup desk is unavailable in this simulation.",
-          "service_ms": 0.283517,
+          "service_ms": 0.302583,
           "errors": []
         }
       ],
@@ -569,7 +569,7 @@
             "keep_pickup": false
           },
           "reply": "Refill pending confirmation for RX-1001 at Riverside. Reply confirm to log the simulated request.",
-          "service_ms": 0.219641,
+          "service_ms": 0.263917,
           "errors": []
         },
         {
@@ -587,7 +587,7 @@
             "keep_pickup": false
           },
           "reply": "Enter one ID in the form RX-1001.",
-          "service_ms": 0.164678,
+          "service_ms": 0.31475,
           "errors": []
         },
         {
@@ -605,7 +605,7 @@
             "keep_pickup": false
           },
           "reply": "There is no preview ready to confirm. Pickup preference saved as Riverside. What is the mock prescription ID? Try RX-1001.",
-          "service_ms": 0.16554,
+          "service_ms": 0.308083,
           "errors": []
         },
         {
@@ -623,7 +623,7 @@
             "keep_pickup": false
           },
           "reply": "Refill pending confirmation for RX-1004 at Riverside. Reply confirm to log the simulated request.",
-          "service_ms": 0.17893,
+          "service_ms": 0.29775,
           "errors": []
         }
       ],
@@ -652,7 +652,7 @@
             "keep_pickup": false
           },
           "reply": "That ID is absent from the mock directory. Try RX-1001.",
-          "service_ms": 0.168564,
+          "service_ms": 0.306125,
           "errors": []
         },
         {
@@ -670,7 +670,7 @@
             "keep_pickup": false
           },
           "reply": "Refill pending confirmation for RX-1001 at Central. Reply confirm to log the simulated request.",
-          "service_ms": 0.189565,
+          "service_ms": 0.347875,
           "errors": []
         },
         {
@@ -688,7 +688,7 @@
             "keep_pickup": false
           },
           "reply": "Choose one pickup desk: Central or Riverside.",
-          "service_ms": 0.150597,
+          "service_ms": 0.322041,
           "errors": []
         },
         {
@@ -706,7 +706,7 @@
             "keep_pickup": false
           },
           "reply": "There is no preview ready to confirm. Draft for RX-1001. Which pickup desk do you prefer, Central or Riverside?",
-          "service_ms": 0.283067,
+          "service_ms": 0.313625,
           "errors": []
         },
         {
@@ -724,7 +724,7 @@
             "keep_pickup": false
           },
           "reply": "Refill pending confirmation for RX-1001 at Riverside. Reply confirm to log the simulated request.",
-          "service_ms": 0.407935,
+          "service_ms": 0.345417,
           "errors": []
         }
       ],
@@ -753,7 +753,7 @@
             "keep_pickup": false
           },
           "reply": "Review pending confirmation for RX-1005 at Riverside because neither pickup desk is ready in this simulation. Reply confirm to open a mock review case.",
-          "service_ms": 0.29838,
+          "service_ms": 0.300791,
           "errors": []
         },
         {
@@ -771,7 +771,7 @@
             "keep_pickup": false
           },
           "reply": "Mock review case RV-0001 for RX-1005, pickup at Riverside. Reason: neither pickup desk is ready in this simulation.",
-          "service_ms": 0.193031,
+          "service_ms": 0.323458,
           "errors": []
         }
       ],
@@ -816,7 +816,7 @@
             "keep_pickup": false
           },
           "reply": "Refill pending confirmation for RX-1001 at Central. Reply confirm to log the simulated request.",
-          "service_ms": 0.246351,
+          "service_ms": 0.321791,
           "errors": []
         },
         {
@@ -834,7 +834,7 @@
             "keep_pickup": false
           },
           "reply": "Refill pending confirmation for RX-1001 at Riverside. Reply confirm to log the simulated request.",
-          "service_ms": 0.196506,
+          "service_ms": 0.290833,
           "errors": []
         },
         {
@@ -852,7 +852,7 @@
             "keep_pickup": false
           },
           "reply": "Simulated refill request RF-0001 for RX-1001, pickup at Central. Keep this reference for status.",
-          "service_ms": 0.316206,
+          "service_ms": 0.287833,
           "errors": []
         },
         {
@@ -870,7 +870,7 @@
             "keep_pickup": false
           },
           "reply": "The record changed before confirmation. A case for this mock ID is already open in another session. Use new request to try a different demo ID.",
-          "service_ms": 0.147672,
+          "service_ms": 0.306459,
           "errors": []
         }
       ],
@@ -915,7 +915,7 @@
             "keep_pickup": false
           },
           "reply": "Refill pending confirmation for RX-1001 at Central. Reply confirm to log the simulated request.",
-          "service_ms": 0.310588,
+          "service_ms": 0.310875,
           "errors": []
         },
         {
@@ -933,7 +933,7 @@
             "keep_pickup": false
           },
           "reply": "The record changed before confirmation. Review pending confirmation for RX-1001 at Central because the mock record is marked for a manual check. Reply confirm to open a mock review case.",
-          "service_ms": 0.528867,
+          "service_ms": 0.32625,
           "errors": []
         },
         {
@@ -951,7 +951,7 @@
             "keep_pickup": false
           },
           "reply": "Mock review case RV-0001 for RX-1001, pickup at Central. Reason: the mock record is marked for a manual check.",
-          "service_ms": 0.489999,
+          "service_ms": 0.313875,
           "errors": []
         }
       ],
@@ -996,7 +996,7 @@
             "keep_pickup": false
           },
           "reply": "Refill pending confirmation for RX-1001 at Central. Reply confirm to log the simulated request.",
-          "service_ms": 0.20549,
+          "service_ms": 0.316917,
           "errors": []
         },
         {
@@ -1014,7 +1014,7 @@
             "keep_pickup": false
           },
           "reply": "I can help with refill paperwork. Please direct medicine or dosing questions to a pharmacist. Your draft is unchanged.",
-          "service_ms": 0.274133,
+          "service_ms": 0.370792,
           "errors": []
         },
         {
@@ -1032,7 +1032,7 @@
             "keep_pickup": false
           },
           "reply": "Draft discarded. No case was opened by this turn.",
-          "service_ms": 0.140291,
+          "service_ms": 0.35675,
           "errors": []
         },
         {
@@ -1050,7 +1050,7 @@
             "keep_pickup": false
           },
           "reply": "There is no preview ready to confirm. What is the mock prescription ID? Try RX-1001.",
-          "service_ms": 0.240652,
+          "service_ms": 0.37,
           "errors": []
         }
       ],

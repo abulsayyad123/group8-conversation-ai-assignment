@@ -1,0 +1,55 @@
+test_bad_form_inputs_have_no_side_effects (tests.test_interfaces.InterfaceTests.test_bad_form_inputs_have_no_side_effects) ... 127.0.0.1 - - [11/Dec/2026 10:21:28] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 10:21:28] "POST /message HTTP/1.1" 400 -
+127.0.0.1 - - [11/Dec/2026 10:21:28] "POST /message HTTP/1.1" 400 -
+127.0.0.1 - - [11/Dec/2026 10:21:28] "POST /message HTTP/1.1" 400 -
+127.0.0.1 - - [11/Dec/2026 10:21:28] "POST /message HTTP/1.1" 400 -
+127.0.0.1 - - [11/Dec/2026 10:21:28] "POST /message HTTP/1.1" 400 -
+127.0.0.1 - - [11/Dec/2026 10:21:28] "POST /message HTTP/1.1" 415 -
+127.0.0.1 - - [11/Dec/2026 10:21:28] "GET /missing HTTP/1.1" 404 -
+ok
+test_browser_cookie_separates_conversations (tests.test_interfaces.InterfaceTests.test_browser_cookie_separates_conversations) ... 127.0.0.1 - - [11/Dec/2026 10:21:28] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 10:21:28] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 10:21:28] "POST /message HTTP/1.1" 303 -
+127.0.0.1 - - [11/Dec/2026 10:21:28] "POST /message HTTP/1.1" 303 -
+127.0.0.1 - - [11/Dec/2026 10:21:28] "GET / HTTP/1.1" 200 -
+ok
+test_browser_form_round_trip_and_refresh (tests.test_interfaces.InterfaceTests.test_browser_form_round_trip_and_refresh) ... 127.0.0.1 - - [11/Dec/2026 10:21:28] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 10:21:28] "POST /message HTTP/1.1" 303 -
+127.0.0.1 - - [11/Dec/2026 10:21:28] "POST /message HTTP/1.1" 303 -
+127.0.0.1 - - [11/Dec/2026 10:21:28] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 10:21:28] "GET / HTTP/1.1" 200 -
+ok
+test_terminal_restart_and_review_queue (tests.test_interfaces.InterfaceTests.test_terminal_restart_and_review_queue) ... ok
+test_ambiguous_ids (tests.test_language.LanguageTests.test_ambiguous_ids) ... ok
+test_ambiguous_or_unknown_pickup (tests.test_language.LanguageTests.test_ambiguous_or_unknown_pickup) ... ok
+test_bare_number_depends_on_prompt (tests.test_language.LanguageTests.test_bare_number_depends_on_prompt) ... ok
+test_candidates_are_not_truncated (tests.test_language.LanguageTests.test_candidates_are_not_truncated) ... ok
+test_clinical_language_does_not_select_an_id (tests.test_language.LanguageTests.test_clinical_language_does_not_select_an_id) ... ok
+test_id_formats_and_aliases (tests.test_language.LanguageTests.test_id_formats_and_aliases) ... ok
+test_negated_pickup_requires_a_fresh_choice (tests.test_language.LanguageTests.test_negated_pickup_requires_a_fresh_choice) ... ok
+test_submit_requires_a_standalone_command (tests.test_language.LanguageTests.test_submit_requires_a_standalone_command) ... ok
+test_available (tests.test_policy.PolicyTests.test_available) ... ok
+test_manual_flag_has_precedence (tests.test_policy.PolicyTests.test_manual_flag_has_precedence) ... ok
+test_unavailable_preference_branches_on_choice (tests.test_policy.PolicyTests.test_unavailable_preference_branches_on_choice) ... ok
+test_zero_balance_and_no_ready_desk (tests.test_policy.PolicyTests.test_zero_balance_and_no_ready_desk) ... ok
+test_written_scenarios (tests.test_scenarios.AcceptanceTests.test_written_scenarios) ... ok
+test_bad_inputs_do_not_create_turns (tests.test_service.ServiceTests.test_bad_inputs_do_not_create_turns) ... ok
+test_case_and_draft_roll_back_together (tests.test_service.ServiceTests.test_case_and_draft_roll_back_together) ... ok
+test_change_clears_old_keep_pickup_choice (tests.test_service.ServiceTests.test_change_clears_old_keep_pickup_choice) ... ok
+test_concurrent_confirmations_allow_one_case (tests.test_service.ServiceTests.test_concurrent_confirmations_allow_one_case) ... ok
+test_confirmation_does_not_dispense_or_modify_balance (tests.test_service.ServiceTests.test_confirmation_does_not_dispense_or_modify_balance) ... ok
+test_correction_never_reuses_an_invalid_previous_field (tests.test_service.ServiceTests.test_correction_never_reuses_an_invalid_previous_field) ... ok
+test_finished_case_cannot_be_edited_by_discard (tests.test_service.ServiceTests.test_finished_case_cannot_be_edited_by_discard) ... ok
+test_late_site_change_offers_an_alternative (tests.test_service.ServiceTests.test_late_site_change_offers_an_alternative) ... ok
+test_normalized_history_excludes_arbitrary_input (tests.test_service.ServiceTests.test_normalized_history_excludes_arbitrary_input) ... ok
+test_pickup_can_arrive_before_the_id (tests.test_service.ServiceTests.test_pickup_can_arrive_before_the_id) ... ok
+test_reason_change_requires_confirmation_again (tests.test_service.ServiceTests.test_reason_change_requires_confirmation_again) ... ok
+test_resume_and_scope_history (tests.test_service.ServiceTests.test_resume_and_scope_history) ... ok
+test_review_cannot_silently_turn_into_a_refill (tests.test_service.ServiceTests.test_review_cannot_silently_turn_into_a_refill) ... ok
+test_same_session_recovers_original_after_new_draft (tests.test_service.ServiceTests.test_same_session_recovers_original_after_new_draft) ... ok
+test_switching_ids_keeps_pickup_and_recomputes_the_route (tests.test_service.ServiceTests.test_switching_ids_keeps_pickup_and_recomputes_the_route) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.356s
+
+OK

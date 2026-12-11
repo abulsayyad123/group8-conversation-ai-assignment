@@ -1,23 +1,23 @@
-test_bad_form_inputs_have_no_side_effects (tests.test_interfaces.InterfaceTests.test_bad_form_inputs_have_no_side_effects) ... 127.0.0.1 - - [04/Dec/2026 14:50:19] "GET / HTTP/1.1" 200 -
-127.0.0.1 - - [04/Dec/2026 14:50:19] "POST /message HTTP/1.1" 400 -
-127.0.0.1 - - [04/Dec/2026 14:50:19] "POST /message HTTP/1.1" 400 -
-127.0.0.1 - - [04/Dec/2026 14:50:19] "POST /message HTTP/1.1" 400 -
-127.0.0.1 - - [04/Dec/2026 14:50:19] "POST /message HTTP/1.1" 400 -
-127.0.0.1 - - [04/Dec/2026 14:50:19] "POST /message HTTP/1.1" 400 -
-127.0.0.1 - - [04/Dec/2026 14:50:19] "POST /message HTTP/1.1" 415 -
-127.0.0.1 - - [04/Dec/2026 14:50:19] "GET /missing HTTP/1.1" 404 -
+test_bad_form_inputs_have_no_side_effects (tests.test_interfaces.InterfaceTests.test_bad_form_inputs_have_no_side_effects) ... 127.0.0.1 - - [11/Dec/2026 10:23:18] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 10:23:18] "POST /message HTTP/1.1" 400 -
+127.0.0.1 - - [11/Dec/2026 10:23:18] "POST /message HTTP/1.1" 400 -
+127.0.0.1 - - [11/Dec/2026 10:23:18] "POST /message HTTP/1.1" 400 -
+127.0.0.1 - - [11/Dec/2026 10:23:18] "POST /message HTTP/1.1" 400 -
+127.0.0.1 - - [11/Dec/2026 10:23:18] "POST /message HTTP/1.1" 400 -
+127.0.0.1 - - [11/Dec/2026 10:23:18] "POST /message HTTP/1.1" 415 -
+127.0.0.1 - - [11/Dec/2026 10:23:18] "GET /missing HTTP/1.1" 404 -
 ok
-test_browser_cookie_separates_conversations (tests.test_interfaces.InterfaceTests.test_browser_cookie_separates_conversations) ... 127.0.0.1 - - [04/Dec/2026 14:50:19] "GET / HTTP/1.1" 200 -
-127.0.0.1 - - [04/Dec/2026 14:50:19] "GET / HTTP/1.1" 200 -
-127.0.0.1 - - [04/Dec/2026 14:50:19] "POST /message HTTP/1.1" 303 -
-127.0.0.1 - - [04/Dec/2026 14:50:19] "POST /message HTTP/1.1" 303 -
-127.0.0.1 - - [04/Dec/2026 14:50:19] "GET / HTTP/1.1" 200 -
+test_browser_cookie_separates_conversations (tests.test_interfaces.InterfaceTests.test_browser_cookie_separates_conversations) ... 127.0.0.1 - - [11/Dec/2026 10:23:18] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 10:23:18] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 10:23:18] "POST /message HTTP/1.1" 303 -
+127.0.0.1 - - [11/Dec/2026 10:23:18] "POST /message HTTP/1.1" 303 -
+127.0.0.1 - - [11/Dec/2026 10:23:18] "GET / HTTP/1.1" 200 -
 ok
-test_browser_form_round_trip_and_refresh (tests.test_interfaces.InterfaceTests.test_browser_form_round_trip_and_refresh) ... 127.0.0.1 - - [04/Dec/2026 14:50:19] "GET / HTTP/1.1" 200 -
-127.0.0.1 - - [04/Dec/2026 14:50:19] "POST /message HTTP/1.1" 303 -
-127.0.0.1 - - [04/Dec/2026 14:50:19] "POST /message HTTP/1.1" 303 -
-127.0.0.1 - - [04/Dec/2026 14:50:19] "GET / HTTP/1.1" 200 -
-127.0.0.1 - - [04/Dec/2026 14:50:19] "GET / HTTP/1.1" 200 -
+test_browser_form_round_trip_and_refresh (tests.test_interfaces.InterfaceTests.test_browser_form_round_trip_and_refresh) ... 127.0.0.1 - - [11/Dec/2026 10:23:18] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 10:23:18] "POST /message HTTP/1.1" 303 -
+127.0.0.1 - - [11/Dec/2026 10:23:18] "POST /message HTTP/1.1" 303 -
+127.0.0.1 - - [11/Dec/2026 10:23:18] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 10:23:18] "GET / HTTP/1.1" 200 -
 ok
 test_terminal_restart_and_review_queue (tests.test_interfaces.InterfaceTests.test_terminal_restart_and_review_queue) ... ok
 test_ambiguous_ids (tests.test_language.LanguageTests.test_ambiguous_ids) ... ok
@@ -50,6 +50,6 @@ test_same_session_recovers_original_after_new_draft (tests.test_service.ServiceT
 test_switching_ids_keeps_pickup_and_recomputes_the_route (tests.test_service.ServiceTests.test_switching_ids_keeps_pickup_and_recomputes_the_route) ... ok
 
 ----------------------------------------------------------------------
-Ran 32 tests in 0.440s
+Ran 32 tests in 0.354s
 
 OK
